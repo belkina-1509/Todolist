@@ -1,0 +1,77 @@
+═══════════════════════════════════════════════════════════════
+        УСТАНОВКА GTK+ для WeasyPrint на Windows
+═══════════════════════════════════════════════════════════════
+
+❌ ПРОБЛЕМА:
+WeasyPrint требует системные библиотеки GTK+ для работы на Windows.
+При запуске возникает ошибка: "cannot load library 'libgobject-2.0-0'"
+
+═══════════════════════════════════════════════════════════════
+✅ РЕШЕНИЕ - Выберите один из способов:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+СПОСОБ 1: Установщик GTK+ Runtime (САМЫЙ ПРОСТОЙ)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Скачайте установщик:
+   https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer/releases
+
+2. Скачайте последнюю версию GTK3:
+   gtkruntime-3.24.24-win32.exe
+
+3. Запустите установщик и установите GTK+
+
+4. Перезапустите командную строку или PowerShell
+
+5. Запустите: python pdf_generator.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+СПОСОБ 2: Через Conda (РЕКОМЕНДУЕТСЯ для разработчиков)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Установите Miniconda или Anaconda:
+https://docs.conda.io/en/latest/miniconda.html
+
+Затем выполните:
+  conda create -n pdf_env python=3.11
+  conda activate pdf_env
+  conda install -c conda-forge weasyprint
+  pip install pandas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+СПОСОБ 3: Через msys2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Установите msys2: https://www.msys2.org/
+
+2. Откройте msys2 и выполните:
+   pacman -S mingw-w64-x86_64-gtk3
+
+3. Добавьте msys2 в PATH
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+СПОСОБ 4: Альтернатива - pdfkit (легче установить)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Если GTK+ вызывает проблемы, можно использовать pdfkit:
+
+pip install pdfkit
+pip install wkhtmltopdf
+
+Или xhtml2pdf:
+pip install xhtml2pdf
+
+═══════════════════════════════════════════════════════════════
+🔗 ПОЛЕЗНЫЕ ССЫЛКИ:
+
+Официальная документация WeasyPrint:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation
+
+Решение проблем:
+https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#troubleshooting
+
+GTK+ Installer:
+https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer/releases
+
+═══════════════════════════════════════════════════════════════
+
